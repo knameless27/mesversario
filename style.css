@@ -986,3 +986,42 @@ body {
 }
 
 /*# sourceMappingURL=style.css.map */
+
+.love-message {
+  position: fixed;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  font-family: "Dancing Script", cursive;
+  color: #ff4da6;
+  text-shadow: 0 0 10px rgba(255, 77, 166, 0.8), 
+               0 0 20px rgba(255, 100, 200, 0.6);
+  opacity: 0;
+  animation: fadeInText 3s ease forwards 5s; /* aparece después de 5s */
+  white-space: nowrap;
+}
+
+@keyframes fadeInText {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.8); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+.love-message span {
+  display: inline-block;
+  animation: typing 5s steps(40, end) 5s forwards, 
+             blink 0.8s step-end infinite;
+  border-right: 2px solid #ff4da6;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
